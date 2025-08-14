@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Signup</title>
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,700" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      font-family: 'Source Sans Pro', sans-serif;
+      color: #4a5568;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 30px;
+      background: #fff;
+      box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+      border-radius: 8px;
+    }
+
+    .auth-header {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: #3498DB;
+      margin-bottom: 30px;
+    }
+
+    .auth-form {
+      width: 100%;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-input {
+      display: block;
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #4a5568;
+      background-color: #f8fafc;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #3498DB;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 12px;
+      cursor: pointer;
+      color: #a0aec0;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .submit-btn-container {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0 20px;
+    }
+
+    .submit-btn {
+      background-color: #3498DB;
+      color: white;
+      font-weight: 600;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      font-size: 14px;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .submit-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .submit-btn:disabled {
+      background-color: #bdc3c7;
+      cursor: not-allowed;
+    }
+
+    .radio-group {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 20px 0;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .message {
+      font-size: 14px;
+      margin: 10px 0;
+      text-align: center;
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      background-color: #fdeded;
+      border: 1px solid #f5c6cb;
+    }
+
+    .success-message {
+      color: #2ecc71;
+      background-color: #edf7ed;
+      border: 1px solid #c3e6cb;
+    }
+
+    .social-separator {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+      color: #a0aec0;
+    }
+
+    .social-separator::before,
+    .social-separator::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+      margin: 0 10px;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .social-btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 6px;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .facebook {
+      background-color: #3b5998;
+    }
+
+    .linkedin {
+      background-color: #0077B5;
+    }
+
+    .google {
+      background-color: #db4a39;
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .form-footer a {
+      color: #3498DB;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    input.error {
+      border-color: #e74c3c;
+    }
+
+    input.success {
+      border-color: #2ecc71;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .password-strength {
+      margin-top: 5px;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .strength-meter {
+      height: 100%;
+      width: 0;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .strength-text {
+      font-size: 12px;
+      margin-top: 3px;
+      color: #a0aec0;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <!-- Signup Form (default visible) -->
+    <div id="signupSection">
+      <h1 class="auth-header">SIGN UP</h1>
+      <form id="signupForm" class="auth-form">
+        <div class="form-group">
+          <input type="text" name="fullName" class="form-input" placeholder="Full Name" required />
+        </div>
+        
+        <div class="form-group">
+          <input type="email" name="email" class="form-input" placeholder="Email" required />
+        </div>
+        
+        <div class="form-group">
+          <input type="password" name="password" class="form-input" placeholder="Password (min 6 characters)" required />
+          <span class="password-toggle">Show</span>
+          <div class="password-strength">
+            <div class="strength-meter"></div>
+          </div>
+          <div class="strength-text"></div>
+        </div>
+        
+        <div class="form-group">
+          <input type="password" name="confirmPassword" class="form-input" placeholder="Confirm Password" required />
+          <span class="password-toggle">Show</span>
+        </div>
+        
+        <div class="form-group">
+          <input type="tel" name="phoneNumber" class="form-input" placeholder="Phone Number" required />
+        </div>
+
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="position" value="prof" checked /> Professor
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="position" value="etudiant" /> Student
+          </label>
+        </div>
+
+        <div class="submit-btn-container">
+          <button type="submit" class="submit-btn" id="signupSubmit">
+            <span class="btn-text">Sign up</span>
+          </button>
+        </div>
+        
+        <div id="signupMessage" class="message"></div>
+
+        <div class="social-separator">or</div>
+
+        <div class="social-buttons">
+          <a href="/api/auth/facebook" class="social-btn facebook">Facebook</a>
+          <a href="/api/auth/linkedin" class="social-btn linkedin">LinkedIn</a>
+          <a href="/api/auth/google" class="social-btn google">Google</a>
+        </div>
+
+        <div class="form-footer">
+          Already have an account? <a href="#" id="switchToLogin">Login</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Login Form (hidden by default) -->
+    <div id="loginSection" class="hidden">
+      <h1 class="auth-header">LOGIN</h1>
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <input type="email" name="email" class="form-input" placeholder="Email" required />
+        </div>
+        
+        <div class="form-group">
+          <input type="password" name="password" class="form-input" placeholder="Password" required />
+          <span class="password-toggle">Show</span>
+        </div>
+
+        <div class="submit-btn-container">
+          <button type="submit" class="submit-btn" id="loginSubmit">
+            <span class="btn-text">Login</span>
+          </button>
+        </div>
+        
+        <div id="loginMessage" class="message"></div>
+
+        <div class="social-separator">or</div>
+
+        <div class="social-buttons">
+          <a href="/api/auth/facebook" class="social-btn facebook">Facebook</a>
+          <a href="/api/auth/linkedin" class="social-btn linkedin">LinkedIn</a>
+          <a href="/api/auth/google" class="social-btn google">Google</a>
+        </div>
+
+        <div class="form-footer">
+          Don't have an account? <a href="#" id="switchToSignup">Sign up</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      // Password toggle visibility
+      $('.password-toggle').click(function() {
+        const input = $(this).siblings('.form-input');
+        const type = input.attr('type') === 'password' ? 'text' : 'password';
+        input.attr('type', type);
+        $(this).text(type === 'password' ? 'Show' : 'Hide');
+      });
+
+      // Password strength indicator
+      $('input[name="password"]').on('input', function() {
+        const password = $(this).val();
+        const strength = calculatePasswordStrength(password);
+        $('.strength-meter').css({
+          'width': strength.percentage + '%',
+          'background': strength.color
+        });
+        $('.strength-text').text(strength.text);
+      });
+
+      // Email validation
+      $('input[name="email"]').on('blur', function() {
+        const email = $(this).val().trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (email && !emailRegex.test(email)) {
+          $(this).addClass('error');
+          showMessage($(this).closest('form').find('.message'), 'Please enter a valid email address', 'error');
+        }
+      });
+
+      // Phone number validation
+      $('input[name="phoneNumber"]').on('blur', function() {
+        const phone = $(this).val().trim();
+        const phoneRegex = /^[+]?[0-9]{8,15}$/;
+        
+        if (phone && !phoneRegex.test(phone)) {
+          $(this).addClass('error');
+          showMessage($(this).closest('form').find('.message'), 'Please enter a valid phone number', 'error');
+        }
+      });
+
+      // Switch between login and signup forms
+      $('#switchToLogin').click(function(e) {
+        e.preventDefault();
+        $('#signupSection').addClass('hidden');
+        $('#loginSection').removeClass('hidden');
+        clearMessages();
+      });
+
+      $('#switchToSignup').click(function(e) {
+        e.preventDefault();
+        $('#loginSection').addClass('hidden');
+        $('#signupSection').removeClass('hidden');
+        clearMessages();
+      });
+
+      // Real-time password confirmation check
+      $('input[name="confirmPassword"]').on('input', function() {
+        const password = $('input[name="password"]').val().trim();
+        const confirmPassword = $(this).val().trim();
+        
+        if (confirmPassword.length > 0) {
+          if (password !== confirmPassword) {
+            $(this).addClass('error').removeClass('success');
+            showMessage($('#signupMessage'), 'Passwords do not match', 'error');
+          } else {
+            $(this).addClass('success').removeClass('error');
+            showMessage($('#signupMessage'), 'Passwords match', 'success');
+          }
+        } else {
+          $(this).removeClass('error').removeClass('success');
+          clearMessage($('#signupMessage'));
+        }
+      });
+
+      // Signup form submission
+      $('#signupForm').submit(function(e) {
+        e.preventDefault();
+        clearMessage($('#signupMessage'));
+        
+        // Get values with explicit trimming
+        const formData = {
+          fullName: $('input[name="fullName"]').val().trim(),
+          email: $('input[name="email"]').val().trim(),
+          password: $('input[name="password"]').val().trim(),
+          confirmPassword: $('input[name="confirmPassword"]').val().trim(),
+          phoneNumber: $('input[name="phoneNumber"]').val().trim(),
+          position: $('input[name="position"]:checked').val()
+        };
+
+        // Reset error states
+        $('.form-input').removeClass('error');
+
+        // Validate all fields are filled
+        let isValid = true;
+        if (!formData.fullName) {
+          $('input[name="fullName"]').addClass('error');
+          isValid = false;
+        }
+        if (!formData.email) {
+          $('input[name="email"]').addClass('error');
+          isValid = false;
+        }
+        if (!formData.password) {
+          $('input[name="password"]').addClass('error');
+          isValid = false;
+        }
+        if (!formData.confirmPassword) {
+          $('input[name="confirmPassword"]').addClass('error');
+          isValid = false;
+        }
+        if (!formData.phoneNumber) {
+          $('input[name="phoneNumber"]').addClass('error');
+          isValid = false;
+        }
+
+        if (!isValid) {
+          showMessage($('#signupMessage'), 'Please fill in all fields', 'error');
+          return;
+        }
+
+        // Validate passwords match
+        if (formData.password !== formData.confirmPassword) {
+          $('input[name="password"], input[name="confirmPassword"]').addClass('error');
+          showMessage($('#signupMessage'), 'Password confirmation does not match', 'error');
+          return;
+        }
+
+        // Validate password length
+        if (formData.password.length < 6) {
+          $('input[name="password"], input[name="confirmPassword"]').addClass('error');
+          showMessage($('#signupMessage'), 'Password must be at least 6 characters', 'error');
+          return;
+        }
+
+        // If all validations pass, submit to backend
+        showMessage($('#signupMessage'), 'Submitting...', 'success');
+        setLoadingState('#signupSubmit', true);
+
+        $.ajax({
+          type: "POST",
+          url: "http://127.0.0.1:5000/api/v1/auth/register",
+          contentType: "application/json",
+          data: JSON.stringify(formData),
+          xhrFields: {
+            withCredentials: true  // This is the critical addition
+          },
+          timeout: 10000,
+          success: function(response) {
+            if (response.status === 'success') {
+              showMessage($('#signupMessage'), 'Registration successful! Switching to login...', 'success');
+              setTimeout(() => {
+                $('#signupSection').addClass('hidden');
+                $('#loginSection').removeClass('hidden');
+                clearMessage($('#signupMessage'));
+              }, 2000);
+            } else {
+              showMessage($('#signupMessage'), response.message || 'Registration failed', 'error');
+            }
+          },
+          error: function(xhr, status, error) {
+            if (status === "timeout") {
+              showMessage($('#signupMessage'), 'Request timed out. Please try again.', 'error');
+            } else if (xhr.status === 0) {
+              showMessage($('#signupMessage'), 'Network error. Please check your connection.', 'error');
+            } else {
+              const response = xhr.responseJSON;
+              if (response && response.alertType === 'validation_error') {
+                showMessage($('#signupMessage'), response.errors.map(e => e.msg).join('<br>'), 'error');
+              } else if (response && response.alertType === 'duplicate_email') {
+                showMessage($('#signupMessage'), 'Email already registered', 'error');
+              } else {
+                showMessage($('#signupMessage'), response?.message || 'Registration failed. Please try again.', 'error');
+              }
+            }
+          },
+          complete: function() {
+            setLoadingState('#signupSubmit', false);
+          }
+        });
+      });
+
+      // Login form submission
+      $('#loginForm').submit(function(e) {
+        e.preventDefault();
+        clearMessage($('#loginMessage'));
+        
+        const formData = {
+          email: $('input[name="email"]').val().trim(),
+          password: $('input[name="password"]').val().trim()
+        };
+
+        // Basic validation
+        if (!formData.email || !formData.password) {
+          showMessage($('#loginMessage'), 'Please fill in all fields', 'error');
+          return;
+        }
+
+        showMessage($('#loginMessage'), 'Authenticating...', 'success');
+        setLoadingState('#loginSubmit', true);
+
+        $.ajax({
+          type: "POST",
+          url: "http://127.0.0.1:5000/api/v1/auth/login",
+          contentType: "application/json",
+          data: JSON.stringify(formData),
+          xhrFields: {
+            withCredentials: true  // This is the critical addition
+          },
+          timeout: 10000,
+          success: function(response) {
+            if (response.status === 'success') {
+              localStorage.setItem('authToken', response.token);
+              localStorage.setItem('user', JSON.stringify(response.user));
+              showMessage($('#loginMessage'), 'Login successful! Redirecting...', 'success');
+              setTimeout(() => {
+                window.location.href = '/front/dash/dashboard-layout.html';
+              }, 1500);
+            } else {
+              showMessage($('#loginMessage'), response.message || 'Login failed', 'error');
+            }
+          },
+          error: function(xhr, status, error) {
+            if (status === "timeout") {
+              showMessage($('#loginMessage'), 'Request timed out. Please try again.', 'error');
+            } else if (xhr.status === 0) {
+              showMessage($('#loginMessage'), 'Network error. Please check your connection.', 'error');
+            } else {
+              const response = xhr.responseJSON;
+              if (response && response.alertType === 'validation_error') {
+                showMessage($('#loginMessage'), response.errors.map(e => e.msg).join('<br>'), 'error');
+              } else {
+                showMessage($('#loginMessage'), response?.message || 'Login failed. Please try again.', 'error');
+              }
+            }
+          },
+          complete: function() {
+            setLoadingState('#loginSubmit', false);
+          }
+        });
+      });
+
+      // Helper functions
+      function calculatePasswordStrength(password) {
+        let strength = 0;
+        let text = 'Weak';
+        let color = '#e74c3c';
+        let percentage = 33;
+
+        if (password.length > 7) strength += 1;
+        if (password.length > 11) strength += 1;
+        if (password.match(/[a-z]/)) strength += 1;
+        if (password.match(/[A-Z]/)) strength += 1;
+        if (password.match(/[0-9]/)) strength += 1;
+        if (password.match(/[^a-zA-Z0-9]/)) strength += 1;
+
+        if (strength > 4) {
+          text = 'Strong';
+          color = '#2ecc71';
+          percentage = 100;
+        } else if (strength > 2) {
+          text = 'Medium';
+          color = '#f39c12';
+          percentage = 66;
+        }
+
+        return { text, color, percentage };
+      }
+
+      function showMessage(element, message, type) {
+        element
+          .html(message)
+          .removeClass('error-message success-message')
+          .addClass(type + '-message');
+      }
+
+      function clearMessage(element) {
+        element
+          .html('')
+          .removeClass('error-message success-message');
+      }
+
+      function clearMessages() {
+        clearMessage($('#signupMessage'));
+        clearMessage($('#loginMessage'));
+      }
+
+      function setLoadingState(buttonId, isLoading) {
+        const button = $(buttonId);
+        if (isLoading) {
+          button.prop('disabled', true);
+          button.html('<span class="loading-spinner"></span> Processing...');
+        } else {
+          button.prop('disabled', false);
+          button.html('<span class="btn-text">' + (buttonId === '#loginSubmit' ? 'Login' : 'Sign up') + '</span>');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Modal</title>
+    <style>
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-width: 425px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            margin-bottom: 1rem;
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-family: serif;
+        }
+        
+        .modal-description {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-field {
+            display: grid;
+            gap: 0.5rem;
+        }
+        
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        
+        input:disabled {
+            background-color: #f3f4f6;
+            cursor: not-allowed;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+        
+        button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-outline {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .btn-outline:hover {
+            background-color: #f9fafb;
+        }
+        
+        .btn-primary {
+            background-color: #9333ea;
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #7e22ce;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal would be shown when open === true -->
+    <div id="application-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" class="modal-title">Create New Application</h2>
+                <p id="modal-description" class="modal-description">
+                    Create a new application to organize your IoT devices.
+                </p>
+            </div>
+
+            <form id="application-form" onsubmit="return handleSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="application-name">Application Name</label>
+                        <input 
+                            type="text" 
+                            id="application-name" 
+                            placeholder="e.g., Smart Building Sensors" 
+                            value="" 
+                            oninput="setName(this.value)"
+                            disabled
+                        />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" onclick="handleClose()" disabled>
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary" disabled>
+                        Create
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let modalOpen = false;
+        let name = "";
+        let loading = false;
+        let isEditing = false;
+        let currentApplication = null;
+
+        // DOM elements
+        const modal = document.getElementById('application-modal');
+        const form = document.getElementById('application-form');
+        const nameInput = document.getElementById('application-name');
+        const title = document.getElementById('modal-title');
+        const description = document.getElementById('modal-description');
+        const submitButton = form.querySelector('button[type="submit"]');
+        const cancelButton = form.querySelector('button[type="button"]');
+
+        // Functions that would be provided by props in React
+        function onOpenChange(open) {
+            modalOpen = open;
+            modal.style.display = open ? 'flex' : 'none';
+        }
+
+        function onSuccess() {
+            console.log('Operation successful');
+            // Would trigger parent component to refresh data
+        }
+
+        // Modal functions
+        function setName(value) {
+            name = value;
+            nameInput.value = value;
+        }
+
+        function handleClose() {
+            setName(currentApplication?.name || "");
+            onOpenChange(false);
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+
+            if (!name.trim()) {
+                // Would show toast notification
+                console.error('Application name is required');
+                return;
+            }
+
+            loading = true;
+            updateButtonStates();
+
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                if (isEditing) {
+                    console.log(`Updating application ${currentApplication.id} with name: ${name.trim()}`);
+                } else {
+                    console.log(`Creating new application with name: ${name.trim()}`);
+                }
+
+                // Would show success toast
+                console.log(`Application ${isEditing ? 'updated' : 'created'} successfully`);
+                
+                onSuccess();
+                onOpenChange(false);
+                setName("");
+            } catch (error) {
+                // Would show error toast
+                console.error('Something went wrong', error);
+            } finally {
+                loading = false;
+                updateButtonStates();
+            }
+        }
+
+        function updateButtonStates() {
+            submitButton.disabled = loading;
+            cancelButton.disabled = loading;
+            nameInput.disabled = loading;
+            
+            if (loading) {
+                submitButton.textContent = isEditing ? 'Updating...' : 'Creating...';
+            } else {
+                submitButton.textContent = isEditing ? 'Update' : 'Create';
+            }
+        }
+
+        // Example usage to open modal for creation
+        function openCreateModal() {
+            isEditing = false;
+            currentApplication = null;
+            title.textContent = 'Create New Application';
+            description.textContent = 'Create a new application to organize your IoT devices.';
+            setName("");
+            onOpenChange(true);
+        }
+
+        // Example usage to open modal for editing
+        function openEditModal(application) {
+            isEditing = true;
+            currentApplication = application;
+            title.textContent = 'Edit Application';
+            description.textContent = 'Update the application details below.';
+            setName(application.name);
+            onOpenChange(true);
+        }
+
+        // Initialize form
+        form.addEventListener('submit', handleSubmit);
+    </script>
+</body>
+</html>

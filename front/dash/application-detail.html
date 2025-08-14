@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Detail</title>
+    <style>
+        /* Tailwind-like utility classes */
+        .bg-background { background-color: #ffffff; }
+        .bg-card { background-color: #ffffff; }
+        .bg-muted { background-color: #f3f4f6; }
+        .bg-purple-600 { background-color: #9333ea; }
+        .hover\:bg-purple-700:hover { background-color: #7e22ce; }
+        .text-muted-foreground { color: #6b7280; }
+        .text-gray-800 { color: #1f2937; }
+        .text-purple-600 { color: #9333ea; }
+        .border-b { border-bottom: 1px solid #e5e7eb; }
+        .sticky { position: sticky; }
+        .top-0 { top: 0; }
+        .z-50 { z-index: 50; }
+        .backdrop-blur-sm { backdrop-filter: blur(4px); }
+        .container { width: 100%; margin: 0 auto; padding: 0 1.5rem; }
+        .grid { display: grid; }
+        .gap-6 { gap: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .font-bold { font-weight: 700; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .hover\:shadow-md:hover { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .transition-shadow { transition-property: box-shadow; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .border-l-4 { border-left-width: 4px; }
+        .border-l-green-500 { border-left-color: #10b981; }
+        .pb-2 { padding-bottom: 0.5rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .animate-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background">
+    <!-- Header -->
+    <header class="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button class="p-2 hover:bg-muted transition-colors" onclick="/* onBack handler would go here */">
+                        <!-- ArrowLeft icon would go here -->
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 class="text-3xl font-serif font-bold text-gray-800 bg-gradient-to-r from-gray-800 to-purple-600 bg-clip-text text-transparent">
+                            <!-- Application name would go here -->
+                        </h1>
+                        <p class="text-muted-foreground mt-1">Device Management & Monitoring</p>
+                    </div>
+                </div>
+                <button class="bg-purple-600 hover:bg-purple-700 transition-all duration-200 hover:scale-105 hover:shadow-lg text-white px-4 py-2 rounded-md"
+                        onclick="/* handleCreateDevice would go here */">
+                    <!-- Plus icon would go here -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="mr-2 inline">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Add Device
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <!-- Active Devices Card -->
+            <div class="border-l-4 border-l-green-500 hover:shadow-md transition-shadow rounded-md border bg-card">
+                <div class="flex flex-row items-center justify-between p-6 pb-2">
+                    <h3 class="text-sm font-medium text-muted-foreground">Active Devices</h3>
+                    <!-- Activity icon would go here -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="text-2xl font-bold text-gray-800"><!-- activeDevices count would go here --></div>
+                    <p class="text-xs text-muted-foreground">of <!-- devices.length --> total</p>
+                </div>
+            </div>
+
+            <!-- Avg Battery Card -->
+            <div class="border-l-4 border-l-blue-500 hover:shadow-md transition-shadow rounded-md border bg-card">
+                <div class="flex flex-row items-center justify-between p-6 pb-2">
+                    <h3 class="text-sm font-medium text-muted-foreground">Avg Battery</h3>
+                    <!-- Zap icon would go here -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="text-2xl font-bold text-gray-800"><!-- Math.round(avgBattery) -->%</div>
+                    <p class="text-xs text-muted-foreground">across all devices</p>
+                </div>
+            </div>
+
+            <!-- Data Points Card -->
+            <div class="border-l-4 border-l-orange-500 hover:shadow-md transition-shadow rounded-md border bg-card">
+                <div class="flex flex-row items-center justify-between p-6 pb-2">
+                    <h3 class="text-sm font-medium text-muted-foreground">Data Points</h3>
+                    <!-- Thermometer icon would go here -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="text-2xl font-bold text-gray-800">1,247</div>
+                    <p class="text-xs text-muted-foreground">today</p>
+                </div>
+            </div>
+
+            <!-- Alerts Card -->
+            <div class="border-l-4 border-l-purple-500 hover:shadow-md transition-shadow rounded-md border bg-card">
+                <div class="flex flex-row items-center justify-between p-6 pb-2">
+                    <h3 class="text-sm font-medium text-muted-foreground">Alerts</h3>
+                    <!-- Droplets icon would go here -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9333ea">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="text-2xl font-bold text-gray-800">3</div>
+                    <p class="text-xs text-muted-foreground">active alerts</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <!-- Loading state would be handled by JavaScript -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- SensorChart placeholders would go here -->
+            <div class="bg-gray-100 rounded-md h-64 animate-pulse"></div>
+            <div class="bg-gray-100 rounded-md h-64 animate-pulse"></div>
+        </div>
+
+        <!-- Devices Grid -->
+        <div class="space-y-6">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-serif font-bold text-gray-800">Devices</h2>
+                <span class="text-sm px-3 py-1 rounded-full bg-gray-100 text-gray-800">
+                    <!-- devices.length --> Total
+                </span>
+            </div>
+
+            <!-- Loading state -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- DeviceCardSkeleton placeholders would go here -->
+                <div class="bg-gray-100 rounded-md h-48 animate-pulse"></div>
+                <div class="bg-gray-100 rounded-md h-48 animate-pulse"></div>
+                <div class="bg-gray-100 rounded-md h-48 animate-pulse"></div>
+            </div>
+
+            <!-- Empty state would be shown when devices.length === 0 -->
+            <div class="text-center py-12" style="display: none;">
+                <div class="mx-auto w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mb-4">
+                    <!-- Zap icon would go here -->
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-1">No Devices Yet</h3>
+                <p class="text-muted-foreground mb-6">Add your first IoT device to start collecting sensor data</p>
+                <button class="bg-purple-600 text-white px-4 py-2 rounded-md">Add Device</button>
+            </div>
+
+            <!-- Devices grid would be populated by JavaScript -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- DeviceCard components would be rendered here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals would be rendered here when needed -->
+    <div id="modals-container"></div>
+
+    <script>
+        // JavaScript would handle:
+        // - Loading states
+        // - Data fetching
+        // - Modal interactions
+        // - Dynamic content updates
+    </script>
+</body>
+</html>

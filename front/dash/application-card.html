@@ -1,0 +1,62 @@
+<div class="hover:shadow-lg transition-all duration-200 hover:-translate-y-1 cursor-pointer group" style="border: 1px solid #e5e7eb; border-radius: 0.5rem;">
+  <div style="padding: 1.5rem; display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between;">
+    <div class="flex-1" onclick="/* onView handler would go here */">
+      <h3 class="text-lg font-serif font-bold text-gray-800 group-hover:text-purple-600 transition-colors" style="margin: 0;">
+        <!-- Application name would go here -->
+      </h3>
+      <p class="mt-1" style="color: #6b7280; margin-top: 0.25rem;">
+        <!-- Device count would go here --> devices connected
+      </p>
+    </div>
+    
+    <div style="position: relative;">
+      <button style="background: none; border: none; height: 2rem; width: 2rem; padding: 0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <!-- MoreVertical icon would go here -->
+          <circle cx="12" cy="12" r="1"></circle>
+          <circle cx="12" cy="5" r="1"></circle>
+          <circle cx="12" cy="19" r="1"></circle>
+        </svg>
+      </button>
+      
+      <div style="position: absolute; right: 0; background: white; border: 1px solid #e5e7eb; border-radius: 0.375rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); z-index: 10; min-width: 200px;">
+        <div onclick="/* onView handler would go here */" style="padding: 0.5rem 1rem; cursor: pointer; display: flex; align-items: center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-right: 0.5rem;">
+            <!-- Eye icon would go here -->
+          </svg>
+          View Details
+        </div>
+        <div onclick="/* onEdit handler would go here */" style="padding: 0.5rem 1rem; cursor: pointer; display: flex; align-items: center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-right: 0.5rem;">
+            <!-- Edit icon would go here -->
+          </svg>
+          Edit
+        </div>
+        <div onclick="/* onDelete handler would go here */" style="padding: 0.5rem 1rem; cursor: pointer; display: flex; align-items: center; color: #dc2626;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-right: 0.5rem;">
+            <!-- Trash2 icon would go here -->
+          </svg>
+          Delete
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div style="padding: 0 1.5rem 1.5rem 1.5rem;" onclick="/* onView handler would go here */">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="status-badge" style="display: inline-flex; align-items: center; border-radius: 9999px; padding: 0.25rem 0.75rem; font-size: 0.75rem; line-height: 1rem; font-weight: 500;">
+        <!-- Status would go here -->
+      </span>
+      <span class="text-xs text-muted-foreground" style="font-size: 0.75rem; color: #6b7280;">
+        Updated <!-- Last update would go here -->
+      </span>
+    </div>
+
+    <!-- Mini chart placeholder -->
+    <div class="mt-4 h-16 bg-gradient-to-r from-purple-50 to-purple-100 rounded-md flex items-center justify-center" style="margin-top: 1rem; height: 4rem; background: linear-gradient(to right, #faf5ff, #f3e8ff); border-radius: 0.375rem; display: flex; align-items: center; justify-content: center;">
+      <span class="text-xs text-purple-600 font-medium" style="font-size: 0.75rem; color: #9333ea; font-weight: 500;">
+        Live Data Preview
+      </span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Skeletons</title>
+    <style>
+        /* Base card styles */
+        .card {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background-color: white;
+        }
+        
+        .card-header {
+            padding: 1.5rem 1.5rem 0;
+        }
+        
+        .card-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+        
+        /* Skeleton styles */
+        .skeleton {
+            background-color: #f3f4f6;
+            border-radius: 0.375rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animation */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Spacing utilities */
+        .space-y-2 > * + * {
+            margin-top: 0.5rem;
+        }
+        
+        .space-y-3 > * + * {
+            margin-top: 0.75rem;
+        }
+        
+        /* Flex utilities */
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        
+        /* Sizing utilities */
+        .h-4 {
+            height: 1rem;
+        }
+        
+        .h-5 {
+            height: 1.25rem;
+        }
+        
+        .h-6 {
+            height: 1.5rem;
+        }
+        
+        .h-8 {
+            height: 2rem;
+        }
+        
+        .h-12 {
+            height: 3rem;
+        }
+        
+        .h-16 {
+            height: 4rem;
+        }
+        
+        .h-48 {
+            height: 12rem;
+        }
+        
+        .w-12 {
+            width: 3rem;
+        }
+        
+        .w-16 {
+            width: 4rem;
+        }
+        
+        .w-20 {
+            width: 5rem;
+        }
+        
+        .w-32 {
+            width: 8rem;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        .w-aa {
+            width: 50%;
+        }
+        
+        .w-ab {
+            width: 66.666667%;
+        }
+        
+        .w-ac {
+            width: 75%;
+        }
+        
+        /* Rounding */
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        
+        /* Text alignment */
+        .text-right {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <!-- Application Card Skeleton -->
+    <div class="card animate-pulse">
+        <div class="card-header space-y-2">
+            <div class="skeleton h-5 w-ac"></div>
+            <div class="skeleton h-4 w-aa"></div>
+        </div>
+        <div class="card-content space-y-3">
+            <div class="flex justify-between">
+                <div class="skeleton h-6 w-16"></div>
+                <div class="skeleton h-4 w-20"></div>
+            </div>
+            <div class="skeleton h-16 w-full"></div>
+        </div>
+    </div>
+
+    <!-- Device Card Skeleton -->
+    <div class="card animate-pulse" style="margin-top: 1rem;">
+        <div class="card-header space-y-2">
+            <div class="flex items-center gap-2">
+                <div class="skeleton h-6 w-6 rounded-full"></div>
+                <div class="skeleton h-5 w-ab"></div>
+            </div>
+            <div class="skeleton h-4 w-aa"></div>
+        </div>
+        <div class="card-content space-y-3">
+            <div class="flex justify-between">
+                <div class="skeleton h-6 w-16"></div>
+                <div class="skeleton h-4 w-12"></div>
+            </div>
+            <div class="skeleton h-3 w-full"></div>
+            <div class="skeleton h-3 w-ac"></div>
+            <div class="skeleton h-12 w-full"></div>
+        </div>
+    </div>
+
+    <!-- Chart Skeleton -->
+    <div class="card animate-pulse" style="margin-top: 1rem;">
+        <div class="card-header space-y-2">
+            <div class="flex justify-between">
+                <div class="space-y-2">
+                    <div class="skeleton h-5 w-32"></div>
+                    <div class="skeleton h-4 w-20"></div>
+                </div>
+                <div class="text-right space-y-2">
+                    <div class="skeleton h-8 w-16"></div>
+                    <div class="skeleton h-4 w-12"></div>
+                </div>
+            </div>
+        </div>
+        <div class="card-content">
+            <div class="skeleton h-48 w-full"></div>
+        </div>
+    </div>
+</body>
+</html>

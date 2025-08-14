@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Boundary</title>
+    <style>
+        /* Error card styles */
+        .error-card {
+            border: 1px solid #fecaca;
+            background-color: #fef2f2;
+            border-radius: 0.5rem;
+        }
+        
+        .error-header {
+            padding: 1.5rem 1.5rem 0;
+        }
+        
+        .error-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+        
+        /* Error text styles */
+        .error-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-family: serif;
+            font-weight: 600;
+            color: #991b1b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .error-description {
+            color: #b91c1c;
+            font-size: 0.875rem;
+        }
+        
+        /* Button styles */
+        .error-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            background-color: white;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .error-button:hover {
+            background-color: #fee2e2;
+        }
+    </style>
+</head>
+<body>
+    <!-- This would wrap your application content -->
+    <div id="app-content">
+        <!-- Your normal application content would go here -->
+    </div>
+
+    <!-- Error boundary fallback (hidden by default) -->
+    <div id="error-boundary" class="error-card" style="display: none;">
+        <div class="error-header">
+            <div class="error-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>Something went wrong</span>
+            </div>
+            <p class="error-description">
+                An error occurred while loading this component. Please try refreshing the page.
+            </p>
+        </div>
+        <div class="error-content">
+            <button id="retry-button" class="error-button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-right: 0.5rem;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Try Again
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Simple error boundary implementation
+        class ErrorBoundary {
+            constructor(contentElement, errorElement) {
+                this.contentElement = contentElement;
+                this.errorElement = errorElement;
+                this.hasError = false;
+                
+                // Bind the retry handler
+                document.getElementById('retry-button').addEventListener('click', () => this.retry());
+            }
+            
+            catchError() {
+                this.hasError = true;
+                this.contentElement.style.display = 'none';
+                this.errorElement.style.display = 'block';
+                console.error('Error caught by boundary');
+            }
+            
+            retry() {
+                this.hasError = false;
+                this.contentElement.style.display = 'block';
+                this.errorElement.style.display = 'none';
+                console.log('Retrying...');
+                // In a real app, you might want to re-render or reload the content here
+            }
+            
+            // This would be called from your application when an error occurs
+            simulateError() {
+                this.catchError();
+            }
+        }
+        
+        // Initialize the error boundary
+        const contentElement = document.getElementById('app-content');
+        const errorElement = document.getElementById('error-boundary');
+        const errorBoundary = new ErrorBoundary(contentElement, errorElement);
+        
+        // Example usage:
+        // To simulate an error (would be triggered by actual errors in your app):
+        // errorBoundary.simulateError();
+    </script>
+</body>
+</html>

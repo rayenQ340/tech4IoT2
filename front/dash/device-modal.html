@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Modal</title>
+    <style>
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-width: 425px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            margin-bottom: 1rem;
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            font-family: serif;
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-description {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        /* Form styles */
+        .form-grid {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-field {
+            display: grid;
+            gap: 0.5rem;
+        }
+        
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        input, .select-trigger {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        
+        input:disabled, .select-trigger:disabled {
+            background-color: #f3f4f6;
+            cursor: not-allowed;
+        }
+        
+        .helper-text {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        /* Select dropdown */
+        .select-container {
+            position: relative;
+        }
+        
+        .select-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        
+        .select-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .select-content.show {
+            display: block;
+        }
+        
+        .select-item {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+        
+        .select-item:hover {
+            background-color: #f9fafb;
+        }
+        
+        /* Footer buttons */
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+        
+        button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-outline {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .btn-outline:hover {
+            background-color: #f9fafb;
+        }
+        
+        .btn-primary {
+            background-color: #9333ea;
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #7e22ce;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Device Modal -->
+    <div id="device-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" class="modal-title">Add New Device</h2>
+                <p id="modal-description" class="modal-description">
+                    Configure a new IoT device for this application.
+                </p>
+            </div>
+
+            <form id="device-form" onsubmit="return handleSubmit(event)">
+                <div class="form-grid">
+                    <!-- Device Name -->
+                    <div class="form-field">
+                        <label for="device-name">Device Name</label>
+                        <input 
+                            type="text" 
+                            id="device-name" 
+                            placeholder="e.g., Temperature Sensor 01" 
+                            value=""
+                            oninput="setName(this.value)"
+                            disabled
+                        />
+                    </div>
+
+                    <!-- Device Type -->
+                    <div class="form-field">
+                        <label for="device-type">Device Type</label>
+                        <div class="select-container">
+                            <div id="select-trigger" class="select-trigger" onclick="toggleSelect()">
+                                <span id="select-value">Select device type</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                            <div id="select-content" class="select-content">
+                                <div class="select-item" onclick="selectType('temperature', 'Temperature Sensor')">Temperature Sensor</div>
+                                <div class="select-item" onclick="selectType('humidity', 'Humidity Sensor')">Humidity Sensor</div>
+                                <div class="select-item" onclick="selectType('motion', 'Motion Detector')">Motion Detector</div>
+                                <div class="select-item" onclick="selectType('light', 'Light Sensor')">Light Sensor</div>
+                                <div class="select-item" onclick="selectType('pressure', 'Pressure Sensor')">Pressure Sensor</div>
+                                <div class="select-item" onclick="selectType('gas', 'Gas Sensor')">Gas Sensor</div>
+                                <div class="select-item" onclick="selectType('sound', 'Sound Sensor')">Sound Sensor</div>
+                                <div class="select-item" onclick="selectType('other', 'Other')">Other</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MQTT Topic -->
+                    <div class="form-field">
+                        <label for="mqtt-topic">MQTT Topic</label>
+                        <input 
+                            type="text" 
+                            id="mqtt-topic" 
+                            placeholder="e.g., sensors/temperature/01" 
+                            value=""
+                            oninput="setMqttTopic(this.value)"
+                            disabled
+                        />
+                        <p class="helper-text">The MQTT topic where this device will publish sensor data</p>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancel-btn" class="btn-outline">Cancel</button>
+                    <button type="submit" id="submit-btn" class="btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let modalOpen = false;
+        let currentDevice = null;
+        let currentApplicationId = "";
+        let loading = false;
+        
+        // Form state
+        let name = "";
+        let deviceType = "";
+        let mqttTopic = "";
+        
+        // DOM elements
+        const modal = document.getElementById('device-modal');
+        const form = document.getElementById('device-form');
+        const title = document.getElementById('modal-title');
+        const description = document.getElementById('modal-description');
+        const nameInput = document.getElementById('device-name');
+        const selectTrigger = document.getElementById('select-trigger');
+        const selectValue = document.getElementById('select-value');
+        const selectContent = document.getElementById('select-content');
+        const mqttTopicInput = document.getElementById('mqtt-topic');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        
+        // Open/close modal
+        function setModalOpen(open) {
+            modalOpen = open;
+            modal.style.display = open ? 'flex' : 'none';
+            
+            if (open) {
+                const isEditing = currentDevice !== null;
+                title.textContent = isEditing ? 'Edit Device' : 'Add New Device';
+                description.textContent = isEditing 
+                    ? 'Update the device details below.' 
+                    : 'Configure a new IoT device for this application.';
+                
+                // Set form values
+                nameInput.value = currentDevice?.name || "";
+                name = currentDevice?.name || "";
+                
+                selectValue.textContent = currentDevice?.deviceType 
+                    ? getDeviceTypeLabel(currentDevice.deviceType) 
+                    : "Select device type";
+                deviceType = currentDevice?.deviceType || "";
+                
+                mqttTopicInput.value = currentDevice?.mqttTopic || "";
+                mqttTopic = currentDevice?.mqttTopic || "";
+                
+                submitBtn.textContent = loading 
+                    ? 'Saving...' 
+                    : isEditing ? 'Update' : 'Create';
+            }
+        }
+        
+        // Set device and application ID
+        function setDevice(device, applicationId) {
+            currentDevice = device;
+            currentApplicationId = applicationId;
+        }
+        
+        // Success callback
+        function onSuccess() {
+            console.log('Operation successful');
+            // Would trigger parent component to refresh data
+        }
+        
+        // Form handlers
+        function setName(value) {
+            name = value;
+            nameInput.value = value;
+        }
+        
+        function setMqttTopic(value) {
+            mqttTopic = value;
+            mqttTopicInput.value = value;
+        }
+        
+        // Select dropdown functions
+        function toggleSelect() {
+            if (loading) return;
+            selectContent.classList.toggle('show');
+        }
+        
+        function selectType(value, label) {
+            deviceType = value;
+            selectValue.textContent = label;
+            selectContent.classList.remove('show');
+        }
+        
+        function getDeviceTypeLabel(value) {
+            const types = [
+                { value: "temperature", label: "Temperature Sensor" },
+                { value: "humidity", label: "Humidity Sensor" },
+                { value: "motion", label: "Motion Detector" },
+                { value: "light", label: "Light Sensor" },
+                { value: "pressure", label: "Pressure Sensor" },
+                { value: "gas", label: "Gas Sensor" },
+                { value: "sound", label: "Sound Sensor" },
+                { value: "other", label: "Other" }
+            ];
+            return types.find(t => t.value === value)?.label || value;
+        }
+        
+        // Handle form submission
+        async function handleSubmit(e) {
+            e.preventDefault();
+            
+            if (!name.trim() || !deviceType || !mqttTopic.trim()) {
+                // Would show toast notification
+                console.error('All fields are required');
+                return;
+            }
+            
+            loading = true;
+            updateButtonStates();
+            
+            try {
+                const deviceData = {
+                    name: name.trim(),
+                    deviceType,
+                    mqttTopic: mqttTopic.trim()
+                };
+                
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                if (currentDevice) {
+                    console.log(`Updating device ${currentDevice.id}`, deviceData);
+                } else {
+                    console.log(`Creating device for application ${currentApplicationId}`, deviceData);
+                }
+                
+                // Show success toast
+                console.log(`Device ${currentDevice ? 'updated' : 'created'} successfully`);
+                
+                onSuccess();
+                setModalOpen(false);
+                resetForm();
+            } catch (error) {
+                // Show error toast
+                console.error('Something went wrong', error);
+            } finally {
+                loading = false;
+                updateButtonStates();
+            }
+        }
+        
+        // Reset form
+        function resetForm() {
+            name = "";
+            deviceType = "";
+            mqttTopic = "";
+        }
+        
+        // Update button states
+        function updateButtonStates() {
+            cancelBtn.disabled = loading;
+            submitBtn.disabled = loading;
+            nameInput.disabled = loading;
+            selectTrigger.disabled = loading;
+            mqttTopicInput.disabled = loading;
+            
+            submitBtn.textContent = loading 
+                ? 'Saving...' 
+                : currentDevice ? 'Update' : 'Create';
+        }
+        
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                setModalOpen(false);
+            }
+        });
+        
+        // Close select when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!selectTrigger.contains(e.target) ){
+                selectContent.classList.remove('show');
+            }
+        });
+        
+        // Event listeners
+        cancelBtn.addEventListener('click', () => {
+            setModalOpen(false);
+            resetForm();
+        });
+        
+        form.addEventListener('submit', handleSubmit);
+        
+        // Example usage:
+        // const testDevice = {
+        //     id: "dev-123",
+        //     name: "Temperature Sensor 01",
+        //     deviceType: "temperature",
+        //     mqttTopic: "sensors/temp/01",
+        //     isActive: true,
+        //     lastSeen: "2 minutes ago"
+        // };
+        // setDevice(testDevice, "app-123");
+        // setModalOpen(true);
+    </script>
+</body>
+</html>

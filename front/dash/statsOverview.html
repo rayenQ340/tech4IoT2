@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats Overview</title>
+    <style>
+        /* Grid layout */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Card styles */
+        .stat-card {
+            border: 1px solid #e5e7eb;
+            border-left-width: 4px;
+            border-radius: 0.5rem;
+            background-color: white;
+        }
+        
+        .stat-card-purple {
+            border-left-color: #9333ea;
+        }
+        
+        .stat-card-green {
+            border-left-color: #22c55e;
+        }
+        
+        .stat-card-blue {
+            border-left-color: #3b82f6;
+        }
+        
+        .card-header {
+            padding: 1.5rem 1.5rem 0.5rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+        
+        /* Typography */
+        .stat-title {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+        
+        .stat-description {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+        
+        .positive-change {
+            color: #16a34a;
+        }
+        
+        /* Icons */
+        .stat-icon {
+            width: 1rem;
+            height: 1rem;
+        }
+        
+        .icon-purple {
+            color: #9333ea;
+        }
+        
+        .icon-green {
+            color: #22c55e;
+        }
+        
+        .icon-blue {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="stats-grid">
+        <!-- Active Devices Card -->
+        <div class="stat-card stat-card-purple">
+            <div class="card-header">
+                <h3 class="stat-title">Active Devices</h3>
+                <svg class="stat-icon icon-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+            </div>
+            <div class="card-content">
+                <p id="total-devices" class="stat-value">0</p>
+                <p class="stat-description">
+                    <span class="positive-change">+2</span> from last hour
+                </p>
+            </div>
+        </div>
+        
+        <!-- Active Applications Card -->
+        <div class="stat-card stat-card-green">
+            <div class="card-header">
+                <h3 class="stat-title">Active Applications</h3>
+                <svg class="stat-icon icon-green" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <div class="card-content">
+                <p id="active-apps" class="stat-value">0</p>
+                <p id="total-apps" class="stat-description">of 0 total</p>
+            </div>
+        </div>
+        
+        <!-- Data Points Card -->
+        <div class="stat-card stat-card-blue">
+            <div class="card-header">
+                <h3 class="stat-title">Data Points Today</h3>
+                <svg class="stat-icon icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                </svg>
+            </div>
+            <div class="card-content">
+                <p class="stat-value">1,247</p>
+                <p class="stat-description">
+                    <span class="positive-change">+12%</span> from yesterday
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to update stats with dynamic data
+        function updateStats({ totalDevices, activeApplications, totalApplications }) {
+            document.getElementById('total-devices').textContent = totalDevices;
+            document.getElementById('active-apps').textContent = activeApplications;
+            document.getElementById('total-apps').textContent = `of ${totalApplications} total`;
+        }
+        
+        // Example usage:
+        // updateStats({
+        //     totalDevices: 42,
+        //     activeApplications: 5,
+        //     totalApplications: 8
+        // });
+    </script>
+</body>
+</html>
