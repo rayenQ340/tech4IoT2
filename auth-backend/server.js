@@ -71,6 +71,15 @@ app.get("/api/v1/health", (req, res) => {
   });
 });
 
+const appDeviceRoutes = require("./routes/appDevice");
+
+// API routes
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/devices", appDeviceRoutes);
+
+// ✅ Add applications endpoint here
+app.use("/api/applications", appDeviceRoutes);
+
 // 404 handler
 app.all("*", (req, res) => {
   res.status(404).json({

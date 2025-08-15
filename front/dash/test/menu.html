@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smooth Collapsible Sidebar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      height: 100vh;
+      background-color: #f5f6fa;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #2b2e4a, #1f2235);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: width 0.3s ease;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    /* Collapse state */
+    .sidebar.collapsed {
+      width: 60px;
+    }
+
+    /* Toggle button */
+    .toggle-btn {
+      position: absolute;
+      top: 10px;
+      right: -15px;
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 6px 8px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background-color: #ff4757;
+    }
+
+    /* Menu Items */
+    .menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .menu li {
+      padding: 12px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.3s, padding-left 0.3s;
+      white-space: nowrap;
+    }
+
+    .menu li:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      padding-left: 25px;
+    }
+
+    /* Submenu */
+    .submenu {
+      list-style: none;
+      padding-left: 40px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .submenu li {
+      font-size: 14px;
+      padding: 8px 0;
+      color: #ccc;
+    }
+
+    .submenu li:hover {
+      color: #fff;
+    }
+
+    /* Bottom Menu */
+    .bottom-menu {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+    }
+
+    /* Hide text when collapsed */
+    .sidebar.collapsed .menu li span {
+      display: none;
+    }
+
+    .sidebar.collapsed .submenu {
+      display: none;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #2b2e4a;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <button class="toggle-btn" id="toggleBtn">
+      <i class="fa-solid fa-angle-left"></i>
+    </button>
+
+    <ul class="menu">
+      <li id="applicationsBtn">
+        <i class="fa-solid fa-layer-group"></i> <span>Applications</span>
+      </li>
+      <ul class="submenu" id="applicationsSubmenu">
+        <li><i class="fa-solid fa-microchip"></i> <span>Devices</span></li>
+      </ul>
+    </ul>
+
+    <ul class="menu bottom-menu">
+      <li><i class="fa-solid fa-gear"></i> <span>Settings</span></li>
+      <li><i class="fa-solid fa-user"></i> <span>Account</span></li>
+    </ul>
+  </div>
+
+  <!-- Main Dashboard Area -->
+  <div class="main-content">
+    <h2>Welcome to the Dashboard</h2>
+    <p>This is where your real-time Kafka chart will appear.</p>
+  </div>
+
+  <script>
+    // Toggle submenu
+    const appsBtn = document.getElementById('applicationsBtn');
+    const submenu = document.getElementById('applicationsSubmenu');
+
+    appsBtn.addEventListener('click', () => {
+      if (submenu.style.maxHeight) {
+        submenu.style.maxHeight = null;
+      } else {
+        submenu.style.maxHeight = submenu.scrollHeight + "px";
+      }
+    });
+
+    // Toggle sidebar collapse
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+      toggleBtn.innerHTML = sidebar.classList.contains('collapsed') 
+        ? '<i class="fa-solid fa-angle-right"></i>' 
+        : '<i class="fa-solid fa-angle-left"></i>';
+    });
+  </script>
+</body>
+</html>

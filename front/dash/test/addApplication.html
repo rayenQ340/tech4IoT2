@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Application</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+  body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: transparent; /* changed from #f0f2f7 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+
+  .modal-content {
+    background-color: #fff;
+    padding: 35px 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transform: scale(0.9);
+    opacity: 0;
+    animation: fadeInScale 0.3s forwards;
+  }
+
+  @keyframes fadeInScale {
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .modal-content h3 {
+    margin: 0;
+    font-size: 22px;
+    color: #2b2e4a;
+    text-align: center;
+  }
+
+  .modal-content input, 
+  .modal-content textarea {
+    width: 90%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #e0e4eb;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  .modal-content input:focus, 
+  .modal-content textarea:focus {
+    border-color: #b9bac9;
+    box-shadow: 0 0 12px rgba(43,46,74,0.25);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .save-btn {
+    background-color: #2b2e4a;
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .save-btn:hover {
+    background-color: #1f2035;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(43,46,74,0.3);
+  }
+
+  .cancel-btn {
+    background-color: #f44336;
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .cancel-btn:hover {
+    background-color: #d32f2f;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(244,67,54,0.3);
+  }
+
+  /* Smooth scrollbar for textareas if content overflows */
+  textarea::-webkit-scrollbar {
+    width: 6px;
+  }
+  textarea::-webkit-scrollbar-thumb {
+    background: #2b2e4a;
+    border-radius: 3px;
+  }
+</style>
+
+</head>
+<body>
+  <div class="modal-content">
+    <h3>Add New Application</h3>
+    <input type="text" id="appNameInput" placeholder="Application Name" required />
+    <textarea id="appDescInput" placeholder="Description (optional)" rows="3"></textarea>
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="window.parent.closeAddAppPopup()">Cancel</button>
+      <button class="save-btn" onclick="saveApplication()">Save</button>
+    </div>
+  </div>
+
+  <script>
+    function saveApplication() {
+      const name = document.getElementById('appNameInput').value.trim();
+      const description = document.getElementById('appDescInput').value.trim();
+      if (!name) {
+        alert('Application name is required.');
+        return;
+      }
+      // Send data back to parent dashboard
+      window.parent.addApplicationFromPopup({ name, description });
+    }
+  </script>
+</body>
+</html>
